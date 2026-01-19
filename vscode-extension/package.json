@@ -1,0 +1,91 @@
+{
+  "name": "humanize-code",
+  "displayName": "Humanize Code",
+  "description": "Make code more readable and maintainable using local Ollama",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:humanize-code.humanizeSelection"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "humanize-code.humanizeSelection",
+        "title": "Humanize Selected Code",
+        "category": "Humanize"
+      },
+      {
+        "command": "humanize-code.humanizeWithModel",
+        "title": "Humanize Selected Code (Select Model)",
+        "category": "Humanize"
+      },
+      {
+        "command": "humanize-code.selectModel",
+        "title": "Select Ollama Model",
+        "category": "Humanize"
+      },
+      {
+        "command": "humanize-code.selectStyle",
+        "title": "Select Style Profile",
+        "category": "Humanize"
+      },
+      {
+        "command": "humanize-code.humanizeWithOptions",
+        "title": "Humanize Selected Code (With Options)",
+        "category": "Humanize"
+      },
+      {
+        "command": "humanize-code.editPrompt",
+        "title": "Edit Custom Prompt",
+        "category": "Humanize"
+      }
+    ],
+    "configuration": {
+      "title": "Humanize Code",
+      "properties": {
+        "humanize-code.style": {
+          "type": "string",
+          "default": "pragmatic",
+          "enum": [
+            "pragmatic",
+            "startup",
+            "me"
+          ],
+          "enumDescriptions": [
+            "Senior dev, clarity-first approach",
+            "Fast-moving, more TODOs, simpler patterns",
+            "Systems-oriented engineer: data flow, constraints, debuggability"
+          ],
+          "description": "Code style profile for humanization"
+        },
+        "humanize-code.ollamaUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama server URL"
+        },
+        "humanize-code.model": {
+          "type": "string",
+          "default": "qwen2.5-coder:14b",
+          "description": "Ollama model name to use"
+        },
+        "humanize-code.customPrompt": {
+          "type": "string",
+          "default": "",
+          "description": "Custom prompt template. Use {code} for code placeholder. Leave empty to use built-in prompts.",
+          "editPresentation": "multilineText"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "echo 'No build step required'"
+  }
+}

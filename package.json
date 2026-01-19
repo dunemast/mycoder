@@ -1,0 +1,15 @@
+{
+  "name": "humanize-code",
+  "version": "0.1.0",
+  "description": "Transform code into more readable, maintainable versions using local Ollama",
+  "main": "humanize.js",
+  "scripts": {
+    "test": "echo \"No automated tests yet. See test/fixtures/ for manual testing.\""
+  },
+  "keywords": ["ollama", "code", "humanize", "refactor", "readable"],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
